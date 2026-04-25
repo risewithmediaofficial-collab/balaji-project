@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Teacher profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student biometric record",
+      "type": "object",
+      "properties": {
+        "registerId": { "type": "string" },
+        "name": { "type": "string" },
+        "faceDescriptor": { "type": "array", "description": "Biometric embedding" },
+        "photoURL": { "type": "string" },
+        "attendanceCount": { "type": "integer" }
+      },
+      "required": ["registerId", "name"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily verified presence",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "confidence": { "type": "number" },
+        "status": { "type": "string", "enum": ["present", "late"] }
+      }
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Class task",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date" },
+        "description": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "teachers/{userId}": { "schema": "User", "description": "Authorized teachers" },
+    "students/{studentId}": { "schema": "Student", "description": "Student roster" },
+    "attendance/{logId}": { "schema": "Attendance", "description": "Daily logs" },
+    "assignments/{homeworkId}": { "schema": "Assignment", "description": "Class tasks" }
+  }
+}

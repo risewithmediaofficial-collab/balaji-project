@@ -1,0 +1,6 @@
+{
+  "name": "StudentFlow",
+  "description": "Premium AI-powered student management system with face-recognition attendance, geofencing, and real-time insights.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["AI-driven attendance", "Real-time sync", "Geofencing"]
+}
